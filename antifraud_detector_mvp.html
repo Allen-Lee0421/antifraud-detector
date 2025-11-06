@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一頁式防詐偵測警示站 (V5.0 結構淨化版)</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd4V/K2C5lP8J+y8p9iR3/z8B4a5Jz00l5z8N4yWIX+LLMDJd4V/K2C5lP8J+y8p9iR3/z8B4a5Jz00l5z8N4yW4o9Xn7tF6F5s6E9n9X1+Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <span class="logo">程式夥伴 - 防詐盾牌</span>
+            <nav>
+                <a href="#detection">偵測說明</a>
+                <a href="#scan">詐騙掃描</a>
+                <a href="#report">通報表單</a>
+                <a href="#future">擴充藍圖</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="header-hero" id="detection">
+        <div class="hero-content">
+            <h1><i class="fa-solid fa-shield-halved"></i> 防詐偵測核心系統 <i class="fa-solid fa-shield-halved"></i></h1>
+            <p class="hero-subtext">
+                本網站旨在教育和警示使用者，特別針對一頁式網站中常見的詐騙手法進行快速說明。<br>
+                **注意：這是一個展示骨架，實際的偵測與金流交易功能需日後透過 API 擴充。**
+            </p>
+            <div class="qrcode-container">
+                <p class="qrcode-caption">掃描此 QR Code 即可在您的行動裝置上開啟此網站 (跨平台通用)</p>
+                <div class="qrcode-placeholder">
+                    [請在此放置您網站的 QR Code 圖像]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="payment">
+        <div class="container">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 詐騙警示金流模組介面 <i class="fa-solid fa-triangle-exclamation"></i></h2>
+            <p>詐騙網站經常使用以下幾種方式要求付款。在此 MVP 中，我們**僅展示介面與警示**，提醒您在真正的交易中務必小心！</p>
+            
+            <div class="payment-methods">
+                
+                <div class="payment-card">
+                    <h3>🏦 ATM 轉帳/匯款</h3>
+                    <p>這是詐騙最常用的方式之一。一旦轉出，款項幾乎無法追回。</p>
+                    <p><strong>[MVP 動作]：</strong> 請勿將款項匯入不熟悉的帳戶！</p>
+                    <p class="risk-high">⚠️ **高風險警示**</p>
+                </div>
+
+                <div class="payment-card">
+                    <h3>💳 PayPal 付款</h3>
+                    <p>雖然 PayPal 設有買家保護機制，但詐騙者仍可能透過假冒帳號或服務來進行欺騙。</p>
+                    <p><strong>[MVP 動作]：</strong> 確認收款方名稱與商品資訊一致。</p>
+                    <p class="risk-medium">🔔 **中風險警示**</p>
+                </div>
+
+                <div class="payment-card">
+                    <h3>💰 銀行臨櫃/線上匯款</h3>
+                    <p>特別是當對方要求您提供**所有**個人資料時，應提高警覺。</p>
+                    <p><strong>[MVP 動作]：</strong> 記錄所有交易細節，以便日後通報。</p>
+                    <p class="risk-high">⚠️ **高風險警示**</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="scan">
+        <div class="container">
+            <h2><i class="fa-solid fa-magnifying-glass-chart"></i> 詐騙連結快速掃描 (骨架) <i class="fa-solid fa-magnifying-glass-chart"></i></h2>
+            <p>輸入您懷疑的網址，點擊掃描。目前此功能為 **MVP 骨架**，將模擬掃描結果並在控制台顯示。</p>
+            
+            <form id="scanForm" class="form-container">
+                
+                <div class="form-group">
+                    <label for="url_to_scan" class="form-label blue-text">輸入網址 (必填):</label>
+                    <input type="url" id="url_to_scan" name="url_to_scan" required placeholder="例如: https://suspicious-link.com" 
+                           title="請輸入一個有效的網址 (需包含 http:// 或 https://)">
+                </div>
+                
+                <button type="submit">
+                    執行掃描 (MVP 測試)
+                </button>
+                <div id="scan_result" class="result-box" style="display: none;">
+                    [掃描結果將在此顯示]
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="report">
+        <div class="container">
+            <h2><i class="fa-solid fa-bullhorn"></i> 通報可疑連結與事件 (骨架) <i class="fa-solid fa-bullhorn"></i></h2>
+            <p>請協助我們，報告任何您遇到的可疑詐騙網站或事件。目前此功能為 **MVP 骨架**，提交後資料將在瀏覽器控制台顯示 (Console)。</p>
+            
+            <form id="reportForm" class="form-container">
+                
+                <div class="form-group">
+                    <label for="link" class="form-label yellow-text">可疑網站或連結 (必填):</label>
+                    <input type="url" id="link" name="link" required placeholder="例如: https://suspicious-shop.com/buy">
+                </div>
+
+                <div class="form-group">
+                    <label for="details" class="form-label yellow-text">事件描述 (必填):</label>
+                    <textarea id="details" name="details" rows="4" required placeholder="請簡述您遇到什麼情況、要求您進行哪些操作..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact" class="form-label white-text">您的聯絡 Email (可選):</label>
+                    <input type="email" id="contact" name="contact" placeholder="若需回覆或追蹤，請提供">
+                </div>
+                
+                <button type="submit">
+                    提交通報 (MVP 測試)
+                </button>
+                <p id="message" class="result-box blue-text" style="display: none;">感謝您的通報！</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="section section-light" id="future">
+        <div class="container future-expansion">
+            <h2>🚀 未來擴充藍圖 (Roadmap) 🚀</h2>
+            <p>此區塊為未來功能預留結構，可輕鬆集成後端服務。</p>
+            
+            <ul>
+                <li>**API 介接：** 實作後端 API 進行即時詐騙資料庫比對。</li>
+                
+                <li>**通報表單：** 已完成骨架，待後端服務建置即可啟用。</li>
+                
+                <li>**詐騙掃描功能：** 已完成骨架，待後端掃描引擎建置即可啟用。</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2024 程式夥伴 MVP 專案。所有警示資訊僅供參考，請勿用於實際交易。
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
